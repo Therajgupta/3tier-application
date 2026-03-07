@@ -1,4 +1,5 @@
-const API_URL = 'http://localhost:3000';
+// Use current hostname for API calls (works for both localhost and network access)
+const API_URL = `http://${window.location.hostname}:3000`;
 
 const userForm = document.getElementById('userForm');
 const nameInput = document.getElementById('name');

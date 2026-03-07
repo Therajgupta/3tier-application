@@ -9,6 +9,17 @@ const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
 
+// Root endpoint for testing
+app.get('/', (req, res) => {
+    res.json({ 
+        message: 'User Management API',
+        endpoints: {
+            'GET /users': 'Fetch all users',
+            'POST /users': 'Add new user (requires name and email in body)'
+        }
+    });
+});
+
 const pool = new Pool({
     host: process.env.DB_HOST || 'localhost',
     port: process.env.DB_PORT || 5432,
